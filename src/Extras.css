@@ -143,3 +143,90 @@
   color: var(--blue);
 }
 .ending-sign span { display: block; }
+
+
+/* =====================================================================
+   Gift question (inside the "I have a question" tickets)
+   ===================================================================== */
+.ticket h2.small { font-size: clamp(1.45rem, 5vw, 1.85rem); margin-bottom: 18px; }
+.gift-form { display: grid; gap: 12px; text-align: left; }
+.gift-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+.gift-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  border: 2px solid var(--sky);
+  border-radius: 12px;
+  background: #fff;
+  font: 600 1.1rem var(--sans);
+  color: var(--navy);
+  outline: none;
+  transition: border-color 0.3s var(--ease-out, ease), box-shadow 0.3s var(--ease-out, ease);
+}
+.gift-row input:focus { border-color: var(--blue); box-shadow: 0 0 0 4px rgba(47, 111, 228, 0.15); }
+.gift-msg {
+  margin-top: 14px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: #d4263a;
+}
+.stub-choices.stack { flex-direction: column; width: 100%; gap: 12px; }
+.stub-link {
+  padding: 4px 8px;
+  border: none;
+  background: none;
+  font: 700 0.9rem var(--sans);
+  line-height: 1.35;
+  text-align: center;
+  color: var(--navy);
+  text-decoration: underline;
+  text-decoration-color: rgba(47, 111, 228, 0.5);
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color 0.3s var(--ease-out, ease);
+}
+.stub-link:hover { color: var(--blue); }
+.stub-link:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; border-radius: 6px; }
+
+/* three wrong tries */
+.gift-fail { display: grid; justify-items: center; gap: 4px; text-align: center; }
+.tongue-wrap { position: relative; width: 240px; height: 250px; display: grid; place-items: center; }
+.tongue-face {
+  width: 200px;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.35));
+}
+.tongue {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: tongue-wag 0.45s ease-in-out infinite alternate;
+}
+@keyframes tongue-wag { from { transform: rotate(-11deg); } to { transform: rotate(11deg); } }
+.tongue-bit {
+  position: absolute;
+  bottom: 40%;
+  font-family: var(--sans);
+  font-weight: 800;
+  color: #ffd36b;
+  pointer-events: none;
+}
+.gift-fail-text {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.9rem, 6.5vw, 2.7rem);
+  line-height: 1.2;
+  color: #fff;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.45);
+}
+.gift-fail-next { min-height: 70px; margin-top: 16px; }

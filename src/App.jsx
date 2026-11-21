@@ -3,6 +3,7 @@ import {
   AnimatePresence,
   MotionConfig,
   motion,
+  useAnimate,
   useInView,
   useScroll,
   useSpring,
@@ -14,6 +15,7 @@ import "./Smooth.css";
 import "./Letters.css";
 import "./Extras.css";
 import Jar from "./Jar.jsx";
+import Pets from "./Pets.jsx";
 import { DayLayer, Fireworks, NightScene, SkyProvider, SunsetLayer } from "./Sky.jsx";
 import { SkyModeContext } from "./skyContext.jsx";
 import mainPic from "./assets/MainPic.jpg";
@@ -62,6 +64,18 @@ const CONFIG = {
     "I hope kahit may work tayo prolly the day you’re reading this, is maenjoy mo parin yung birthday mo. Konting tiis nalang ley gragrad na tayo. Apaka swerte ko kasi nakilala, nakasama, at minamahal kita.",
     "Once again, Happy Birthdayyy My Woman!! We, I will always be here for you, supporting you, and will love you, just as much how you love us. Love yah my love",
   ],
+  // The checklist (with its "Gifts") is hidden for now: the gifts are a surprise for later today.
+  // Set this to true at the end of the day to show it again.
+  showChecklist: false,
+  // "Have you received the gifts?" -> Yes -> she has to list these (any order, aliases are accepted)
+  gifts: {
+    tries: 3,
+    items: [
+      { name: "cake", aliases: ["cake"] },
+      { name: "bouquet", aliases: ["bouquet", "boquet", "bouqet", "bouket", "flowers", "flower"] },
+      { name: "book", aliases: ["book", "libro"] },
+    ],
+  },
   checklist: [
     { label: "This Web", done: true },
     { label: "Bouquet", done: false },
@@ -78,6 +92,15 @@ const CONFIG = {
     hugYes: "Nahug",
     hugNo: "No, Di tayo nagkita",
     hugMsg: "Hug kita when I see you okay? miss naman kita palagi, let's have a date after our work",
+    giftAsk: "Have you received the gifts?",
+    giftYes: "Yes",
+    giftWhich: "Which gifts?",
+    giftSoon: "aww, u're gonna see it soon! chill ka lang",
+    giftList: "List down the gifts you received",
+    giftNotYet: "haha di mo pa nakikita no bawal mo pa makita",
+    giftWrong: "Hmm, mali pa.",
+    giftOk: "Tama! Enjoy them, love \u2665",
+    giftFail: "you tried, pero bleee",
     final: "Happy Birthday, My love. I'll always be here, loving you. :)",
   },
   memories: [
@@ -122,7 +145,44 @@ const CONFIG = {
     {
       label: "khat",
       title: "Hey you,",
-      body: ["Write your third letter here.", "Another paragraph, if you'd like."],
+      body: [
+        "Happy 22nd Birthday to my forever person, my bambam, my best friend, and one of the most important people in my life! ❤️",
+        "I honestly don’t even know where to begin because there are so many things I want to tell you, and I don’t think words will ever be enough to express how much you mean to me. But today, on your special day, I want to take the time to remind you how loved, appreciated, and important you are to me. You deserve to know just how much you mean to my life and how thankful I am that I get to call you not only my cousin but also one of my favorite people in this world.",
+        "Can you believe it? TWELVE YEARS. Twelve years of laughter, tears, unforgettable memories, random conversations, silly moments, adventures, secrets, and countless experiences together. Sometimes, I still find it hard to believe that twelve years have passed so quickly. It feels like just yesterday when we were younger, making memories without even realizing that those little moments would eventually become some of the most precious parts of our lives. We grew up together, watched each other change, experienced different phases of life, and somehow managed to keep a bond that I will forever treasure.",
+        "If someone had told me twelve years ago that the little moments we shared would become memories I would look back on with so much love, I probably wouldn’t have understood how special they would become. Back then, we were simply enjoying each other’s company, laughing at the smallest things, making silly jokes, and finding happiness in moments that didn’t need anything special. We didn’t know that one day we would look back and realize that those ordinary days were actually some of the most beautiful days of our lives.",
+        "I am so grateful that life brought us together. Out of all the people we could have met, I am lucky enough to have you as my cousin. I honestly cannot imagine what my childhood and the past twelve years would have looked like without you. You have been part of so many chapters of my life, and I hope you know that you will always have a special place in my heart that nobody else could ever replace.",
+        "Thank you for every laugh we’ve shared, especially those moments when we couldn’t stop laughing even when there was absolutely nothing funny. Thank you for all the random conversations, the jokes that only we understand, the stories we tell each other, and the little things that somehow become unforgettable whenever we’re together. I treasure every single one of them, even the moments that might seem ordinary to other people. To me, they are memories worth keeping forever.",
+        "Thank you for being there during my happiest moments, but also during the days when things weren’t so easy. Thank you for the tears we’ve shared, the problems we’ve talked about, and the times when simply being together made everything feel a little lighter. Life isn’t always full of happiness, and I know that there will be days when things won’t go according to our plans. But having someone like you makes me realize how beautiful it is to have a person who has been part of your life for so long.",
+        "I appreciate you more than you probably realize. I appreciate your presence, your time, your laughter, your kindness, and every little thing you do. I appreciate the way we can spend time together without needing to do anything extraordinary. Sometimes, the best memories are made when we’re just sitting together, talking about random things, laughing about nonsense, or sharing stories about our lives.",
+        "You may not always realize it, but your presence has made so many of my days better. There are memories with you that I wish I could relive over and over again. If I could go back in time, I would choose to experience all those moments again, not because they were perfect, but because I got to experience them with you.",
+        "I hope you never forget how much I love you. And when I say I love you, I mean that I genuinely wish for your happiness, your success, your peace, and everything beautiful that life has to offer. I want to see you achieve every dream you’ve ever talked about. I want to see you become the woman you’ve always wanted to be. I want to see you experience the kind of happiness that makes you smile without having to pretend that everything is okay.",
+        "As you enter another chapter of your life, I hope you remember that growing up doesn’t mean we have to forget the people and memories that helped shape us. We may become busier, our responsibilities may grow, and life may take us to different places, but I hope we never lose the connection we’ve built over these twelve years.",
+        "I know that as we get older, things will change. We will have our own responsibilities, careers, relationships, and dreams to chase. There might be times when we won’t see each other as often as we do now. There might be days when we’re too busy to talk or when life gets in the way of our plans. But I hope you always remember that no matter how much time passes, you will always have me.",
+        "And speaking of growing up, I cannot wait for the day when all the plans and dreams we’ve talked about finally become reality. Imagine us years from now, looking back at everything we’ve been through and laughing about how young and carefree we used to be. Imagine us finally achieving the things we used to dream about, having our own lives, earning our own money, traveling to the places we’ve always wanted to visit, buying the things we’ve always wanted, and enjoying the life we’ve worked so hard for.",
+        "I hope we get to experience all those things together. I hope we get to fulfill our promises, make new memories, and create even more stories that we can tell when we’re older. I hope that someday we can sit beside each other, talk about our younger selves, and proudly say that we made it. That all the dreams we once talked about became something real.",
+        "I want us to remain the same two people who can laugh at the smallest things, share the most random thoughts, and find comfort in each other’s presence. I want us to continue celebrating each other’s achievements, supporting each other through difficult times, and reminding one another that we are never alone.",
+        "Please know that you can always count on me. Not just when things are going well, but especially when life gets difficult. Whenever you feel tired, overwhelmed, disappointed, or lost, I hope you remember that you have someone who genuinely cares about you. You can come to me whenever you need someone to listen, someone to understand, someone to laugh with, or even someone to cry with.",
+        "You never have to pretend to be okay around me. You don’t have to hide your feelings or act strong all the time. If the world ever feels too heavy, I hope you know that you can always find a safe place with me. I may not always have the perfect advice or the right words to say, but I promise to listen, understand, and stay beside you in whatever way I can.",
+        "I will always be proud of you, even for the little things that you think aren’t worth celebrating. I will be proud of you for getting through difficult days, for trying again after failing, for choosing yourself, for growing, and for becoming a better version of yourself. You don’t have to achieve something extraordinary for me to be proud of you. Your existence alone is already something I am grateful for.",
+        "I hope this new chapter brings you endless opportunities, genuine happiness, good health, peace of mind, and countless reasons to smile. I hope you meet people who treat you with the love and respect you deserve. I hope you never settle for anything less than what makes your heart happy. I hope you become successful in everything you choose to pursue, but most importantly, I hope you never lose yourself while chasing your dreams.",
+        "Never be afraid to start over, make mistakes, or take a different path. Life doesn’t always happen the way we imagine it, and that’s okay. You have so much time to discover yourself, explore the world, and become the person you are meant to be. Don’t pressure yourself to have everything figured out. Enjoy the process, appreciate the little things, and remember that every step you take matters.",
+        "And please, never doubt your worth. You are deserving of love, kindness, patience, and all the beautiful things life can offer. Even on the days when you don’t feel your best, I hope you remember how special you are to the people who genuinely love you. I hope you see yourself the way I see you: someone worth appreciating, someone worth celebrating, and someone I am incredibly lucky to have in my life.",
+        "Sometimes, I wish I could pause time. Not because I don’t want us to grow older, but because there are moments with you that I wish could last a little longer. I wish we could stay in those carefree days when our biggest concerns were what we would do together, what we would talk about next, and what memories we would make. But I also know that growing up is part of life, and I am excited to see what the future has prepared for both of us.",
+        "Twelve years have passed, and somehow, I still want another twelve, twenty, thirty, and even more years of memories with you. I want to witness every version of you. I want to see you grow, succeed, fall in love with life, overcome challenges, and accomplish everything you’ve ever wished for. I want to be there for the big milestones and the little victories. I want to celebrate your birthdays, your achievements, your new beginnings, and all the beautiful moments that are still waiting for you.",
+        "I hope that even when we’re older, we never become strangers to each other. I hope we never reach a point where we have to ask how the other person has been because we’ve always made time to be part of each other’s lives. I hope we continue sharing stories, laughing about our past, making spontaneous plans, and finding reasons to spend time together.",
+        "One thing I want you to know is that I will never take our bond for granted. Not everyone gets to experience having a cousin who becomes a best friend, a partner in making memories, and someone who feels like family in every possible way. I know how lucky I am, and I hope I never forget to show you how much I appreciate you.",
+        "If there is one thing I could thank life for, it would be allowing our paths to cross and giving me twelve beautiful years with you. I am glad we met. I am glad we grew up together. I am glad we experienced so many things side by side. And most of all, I am glad that among all the people in this world, I got to have you as my cousin.",
+        "Thank you for being part of my story. Thank you for making my younger years more memorable. Thank you for every memory, every laugh, every tear, every bonding moment, every random adventure, and every plan we’ve made for the future. Thank you for being someone I can look back on and say, “I’m so lucky I had you beside me through all those years.”",
+        "I don’t know exactly what the future holds for us, but I know one thing: I want you to be part of it. I want us to keep growing together, even if life takes us through different experiences. I want us to look back someday and realize that our bond survived all the changes, challenges, and years that passed.",
+        "Happy 22nd birthday once again! Welcome to another beautiful chapter of your life. May this year be kinder to you, may your dreams slowly turn into reality, and may your heart always find reasons to be happy. Never forget to enjoy your youth, take chances, explore new things, and create memories that you will cherish forever.",
+        "I love you more than these words could ever explain. I hope you never question how important you are to me because you will always be someone I treasure deeply. No matter how old we get, no matter where life takes us, and no matter how much things change, you will always be my cousin, my childhood companion, and one of my favorite people.",
+        "Here’s to twelve years of beautiful memories, to all the moments we have yet to experience, to the dreams we’re still going to chase, and to a lifetime of love, laughter, and endless bondings.",
+        "Twelve years down, and a lifetime to go.",
+        "I am forever grateful that I met you, and if I could choose all over again, I would still choose to have you in my life.",
+        "Happy 22nd birthday! I love you endlessly, my bambam. Here’s to growing older together but never growing apart. ❤️",
+        "With all my love,",
+      ],
+      from: "Your khatkat, your forever supporter, and someone who will always be here for you. ❤️",
     },
     {
       label: "kazy",
@@ -874,10 +934,159 @@ function HugAnim() {
   );
 }
 
-function AskFlow({ onClose, hugged, onFinish }) {
-  const [step, setStep] = useState(hugged ? "q" : "hug");
+const normGift = (t) => t.toLowerCase().replace(/[^a-z]/g, "");
+
+// every gift must be named and nothing else (any order, plurals and aliases are fine)
+function giftsCorrect(values) {
+  const { items } = CONFIG.gifts;
+  const words = values
+    .join(",")
+    .split(/[,;\n&]+|\band\b/i)
+    .map(normGift)
+    .filter(Boolean);
+  if (!words.length) return false;
+  const found = new Set();
+  for (const w of words) {
+    const i = items.findIndex((it) => it.aliases.some((a) => w === normGift(a) || w === `${normGift(a)}s`));
+    if (i < 0) return false;
+    found.add(i);
+  }
+  return found.size === items.length;
+}
+
+function GiftListTicket({ left, onWrong, onOk, onFail, onNotYet }) {
+  const A = CONFIG.ask;
+  const [values, setValues] = useState(() => CONFIG.gifts.items.map(() => ""));
+  const [triesLeft, setTriesLeft] = useState(left);
+  const [message, setMessage] = useState("");
+  const [scope, animate] = useAnimate();
+
+  const submit = (e) => {
+    e.preventDefault();
+    if (giftsCorrect(values)) {
+      onOk();
+      return;
+    }
+    const next = triesLeft - 1;
+    onWrong();
+    setTriesLeft(next);
+    if (next <= 0) {
+      onFail();
+      return;
+    }
+    setMessage(`${A.giftWrong} ${next} ${next === 1 ? "try" : "tries"} left.`);
+    animate(scope.current, { x: [0, -10, 10, -8, 8, -4, 0] }, { duration: 0.45 });
+  };
+
+  return (
+    <Ticket
+      stub={
+        <div className="stub-choices stack">
+          <Btn type="submit" form="giftForm">Check</Btn>
+          <button type="button" className="stub-link" onClick={onNotYet}>{A.giftNotYet}</button>
+        </div>
+      }
+    >
+      <h2 className="small">{A.giftList}</h2>
+      <div ref={scope}>
+        <form id="giftForm" className="gift-form" onSubmit={submit} autoComplete="off">
+          {values.map((v, i) => (
+            <label key={i} className="gift-row">
+              <span>{i + 1}.</span>
+              <input
+                value={v}
+                onChange={(e) => setValues((vs) => vs.map((x, j) => (j === i ? e.target.value : x)))}
+                autoFocus={i === 0}
+                spellCheck={false}
+                autoCapitalize="off"
+                aria-label={`Gift ${i + 1}`}
+              />
+            </label>
+          ))}
+        </form>
+        {message && <p className="gift-msg" role="alert">{message}</p>}
+      </div>
+    </Ticket>
+  );
+}
+
+const TONGUE_BITS = Array.from({ length: 8 }, (_, i) => ({
+  x: (i - 3.5) * 34 + ((i * 29) % 13),
+  delay: i * 0.3,
+  size: 20 + ((i * 11) % 14),
+}));
+
+// three wrong tries: a cheeky face sticking its tongue out
+function GiftFail({ onNext }) {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setReady(true), 1800);
+    return () => clearTimeout(t);
+  }, []);
+
+  return (
+    <motion.div
+      className="gift-fail"
+      initial={{ opacity: 0, scale: 0.6 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.8 }}
+      transition={{ type: "spring", stiffness: 150, damping: 13 }}
+    >
+      <div className="tongue-wrap" aria-hidden="true">
+        <motion.svg
+          className="tongue-face"
+          viewBox="0 0 120 130"
+          animate={{ y: [0, -8, 0], rotate: [-4, 4, -4] }}
+          transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <circle cx="60" cy="58" r="50" fill="#ffd36b" stroke="#f2b84b" strokeWidth="3" />
+          <circle cx="26" cy="70" r="8" fill="#ff9a9a" opacity="0.5" />
+          <circle cx="94" cy="70" r="8" fill="#ff9a9a" opacity="0.5" />
+          <circle cx="40" cy="46" r="5.5" fill="#0f2a5c" />
+          <path d="M70 50 Q80 41 90 50" fill="none" stroke="#0f2a5c" strokeWidth="5" strokeLinecap="round" />
+          <path d="M36 74 Q60 90 84 74" fill="none" stroke="#0f2a5c" strokeWidth="5" strokeLinecap="round" />
+          <g className="tongue">
+            <path d="M50 81 C48 116 72 116 70 81 Z" fill="#ff8fa8" stroke="#e5557f" strokeWidth="2" strokeLinejoin="round" />
+            <path d="M60 88 V104" stroke="#e5557f" strokeWidth="2" strokeLinecap="round" />
+          </g>
+        </motion.svg>
+        {TONGUE_BITS.map((b, i) => (
+          <motion.span
+            key={i}
+            className="tongue-bit"
+            style={{ left: `calc(50% + ${b.x}px)`, fontSize: b.size }}
+            initial={{ y: 0, opacity: 0 }}
+            animate={{ y: -190, opacity: [0, 1, 0] }}
+            transition={{ duration: 2.2, repeat: Infinity, delay: b.delay, ease: "easeOut" }}
+          >
+            :P
+          </motion.span>
+        ))}
+      </div>
+      <motion.p
+        className="gift-fail-text"
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.5, duration: 0.7, ease: EASE }}
+      >
+        {CONFIG.ask.giftFail}
+      </motion.p>
+      <div className="gift-fail-next">
+        {ready && (
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: EASE }}>
+            <NextBtn onClick={onNext} />
+          </motion.div>
+        )}
+      </div>
+    </motion.div>
+  );
+}
+
+function AskFlow({ onClose, hugged, onFinish, giftTries, onGiftWrong }) {
+  const [step, setStep] = useState(hugged ? "gift" : "hug");
   const [pieces, setPieces] = useState([]);
   const A = CONFIG.ask;
+  const giftLeft = Math.max(0, CONFIG.gifts.tries - giftTries);
 
   useEffect(() => {
     document.body.classList.add("modal-open");
@@ -923,7 +1132,7 @@ function AskFlow({ onClose, hugged, onFinish }) {
             key="hug"
             stub={
               <div className="stub-choices">
-                <Btn onClick={() => setStep("q")}>{A.hugYes}</Btn>
+                <Btn onClick={() => setStep("gift")}>{A.hugYes}</Btn>
                 <Btn ghost onClick={() => setStep("hugAnim")}>{A.hugNo}</Btn>
               </div>
             }
@@ -935,10 +1144,49 @@ function AskFlow({ onClose, hugged, onFinish }) {
         {step === "hugAnim" && <HugAnim key="hugAnim" />}
 
         {step === "hugMsg" && (
-          <Ticket key="hugMsg" stub={<NextBtn onClick={() => setStep("q")} />}>
+          <Ticket key="hugMsg" stub={<NextBtn onClick={() => setStep("gift")} />}>
             <p className="ticket-wish">{A.hugMsg}</p>
           </Ticket>
         )}
+
+        {step === "gift" && (
+          <Ticket
+            key="gift"
+            stub={
+              <div className="stub-choices">
+                <Btn onClick={() => setStep(giftLeft <= 0 ? "giftFail" : "giftList")}>{A.giftYes}</Btn>
+                <Btn ghost onClick={() => setStep("giftSoon")}>{A.giftWhich}</Btn>
+              </div>
+            }
+          >
+            <h2>{A.giftAsk}</h2>
+          </Ticket>
+        )}
+
+        {step === "giftList" && (
+          <GiftListTicket
+            key="giftList"
+            left={giftLeft}
+            onWrong={onGiftWrong}
+            onOk={() => setStep("giftOk")}
+            onFail={() => setStep("giftFail")}
+            onNotYet={() => setStep("giftSoon")}
+          />
+        )}
+
+        {step === "giftSoon" && (
+          <Ticket key="giftSoon" stub={<NextBtn onClick={() => setStep("q")} />}>
+            <p className="ticket-wish">{A.giftSoon}</p>
+          </Ticket>
+        )}
+
+        {step === "giftOk" && (
+          <Ticket key="giftOk" stub={<NextBtn onClick={() => setStep("q")} />}>
+            <h2>{A.giftOk}</h2>
+          </Ticket>
+        )}
+
+        {step === "giftFail" && <GiftFail key="giftFail" onNext={() => setStep("q")} />}
 
         {step === "q" && (
           <Ticket
@@ -1760,7 +2008,10 @@ function Birthday() {
   const [askOpen, setAskOpen] = useState(false);
   const [checked, setChecked] = useState(() => CONFIG.checklist.map((c) => c.done));
   const hugIndex = CONFIG.checklist.findIndex((c) => /hug/i.test(c.label));
-  const hugged = hugIndex < 0 || checked[hugIndex];
+  // with the checklist hidden she cannot tick the hug, so the hug question is always asked
+  const hugged = CONFIG.showChecklist && (hugIndex < 0 || checked[hugIndex]);
+  const [giftTries, setGiftTries] = useState(0);
+  const addGiftTry = useCallback(() => setGiftTries((t) => t + 1), []);
   const closeAsk = useCallback(() => setAskOpen(false), []);
   // she reached the last ticket: the appreciation ending appears at the end of the page
   const [finished, setFinished] = useState(false);
@@ -1964,7 +2215,7 @@ function Birthday() {
 
             <JarM Reveal={Reveal} />
 
-            <Checklist done={checked} setDone={setChecked} />
+            {CONFIG.showChecklist && <Checklist done={checked} setDone={setChecked} />}
 
             <Reveal as="section" className="ask" y={40} start={1} end={0.85}>
               <motion.button
@@ -1987,7 +2238,10 @@ function Birthday() {
 
         {step === 5 && <motion.div className="progress" style={{ scaleX: progress }} />}
 
-        <AnimatePresence>{askOpen && <AskFlow key="ask" onClose={closeAsk} hugged={hugged} onFinish={markFinished} />}</AnimatePresence>
+        {/* Allie and Tsuki play around the page once it is open */}
+        {step === 5 && <Pets />}
+
+        <AnimatePresence>{askOpen && <AskFlow key="ask" onClose={closeAsk} hugged={hugged} onFinish={markFinished} giftTries={giftTries} onGiftWrong={addGiftTry} />}</AnimatePresence>
 
         <AnimatePresence>
           {lightbox && <MemoryViewer key="memory" memory={lightbox} onClose={closeLightbox} />}

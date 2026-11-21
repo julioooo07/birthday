@@ -1,0 +1,207 @@
+/* =====================================================================
+   Allie (shih tzu) and Tsuki (domestic shorthair mix)
+   Change the colors below to match the real ones.
+   ===================================================================== */
+
+.pets {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 140px;
+  z-index: 40;
+  pointer-events: none;
+}
+
+.pet {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  pointer-events: auto;
+  cursor: pointer;
+  will-change: transform;
+  --step: 0.34s;
+}
+.pet-dog {
+  width: clamp(96px, 11.5vw, 138px);
+  --fur: #fff3e2;
+  --fur-shade: #f1dcc0;
+  --fur-light: #fffaf1;
+  --patch: #b9824d;
+  --skin: #2a1d17;
+  --bow: #ff8fb7;
+  --bow-dark: #e5557f;
+}
+.pet-cat {
+  width: clamp(84px, 10vw, 118px);
+  --fur: #a9794b;
+  --fur-shade: #94683f;
+  --dark: #5f4128;
+  --white: #fff5ea;
+  --eye: #7ed68c;
+  --pink: #ffa3b8;
+  --skin: #2a1d17;
+}
+.pet svg { display: block; width: 100%; height: auto; overflow: visible; }
+.pet-flip { transition: transform 0.28s var(--ease-out, ease); transform-origin: 50% 100%; }
+.pet-shadow { fill: rgba(15, 42, 92, 0.16); }
+
+/* colors of the parts */
+.pet .pet-fur { fill: var(--fur); }
+.pet .pet-fur-shade { fill: var(--fur-shade); }
+.pet .pet-fur-light { fill: var(--fur-light); }
+.pet .pet-patch { fill: var(--patch); }
+.pet .pet-skin { fill: var(--skin); }
+.pet .pet-fringe { stroke: rgba(185, 130, 77, 0.28); stroke-width: 0.8; }
+.pet .pet-bow { fill: var(--bow); }
+.pet .pet-bow-knot { fill: var(--bow-dark); }
+.pet .pet-tongue { fill: #ff8fa8; stroke: #e5557f; stroke-width: 1; opacity: 0; }
+.pet .pet-line { fill: none; stroke: var(--skin); stroke-width: 1.8; stroke-linecap: round; }
+.pet-cat .pet-line { stroke-width: 1.2; }
+.pet-cat .pet-white { fill: var(--white); }
+.pet-cat .pet-dark { fill: var(--dark); }
+.pet-cat .pet-eye { fill: var(--eye); }
+.pet-cat .pet-pink { fill: var(--pink); }
+.pet-cat .pet-stripe { fill: none; stroke: var(--dark); stroke-width: 2.6; stroke-linecap: round; opacity: 0.8; }
+.pet-cat .pet-whisker { fill: none; stroke: rgba(111, 77, 49, 0.5); stroke-width: 1.1; stroke-linecap: round; }
+.pet-cat .pet-tail-base { fill: none; stroke: var(--fur); stroke-width: 9; stroke-linecap: round; }
+.pet-cat .pet-tail-rings { fill: none; stroke: var(--dark); stroke-width: 9; stroke-dasharray: 3 8; opacity: 0.85; }
+
+/* eyes: open normally, closed when asleep, and a blink every few seconds */
+.pet .pet-eye-open {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pet-blink 4.6s ease-in-out infinite;
+}
+.pet .pet-eye-closed { opacity: 0; }
+.pet.is-sleep .pet-eye-open { opacity: 0; }
+.pet.is-sleep .pet-eye-closed { opacity: 1; }
+@keyframes pet-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+
+/* legs swing in opposite pairs while walking or running */
+.pet .pet-leg { transform-box: fill-box; transform-origin: 50% 8%; }
+.pet.is-walk .pet-leg.leg-a, .pet.is-run .pet-leg.leg-a { animation: leg-swing var(--step) ease-in-out infinite alternate; }
+.pet.is-walk .pet-leg.leg-b, .pet.is-run .pet-leg.leg-b { animation: leg-swing var(--step) ease-in-out infinite alternate-reverse; }
+.pet.is-run { --step: 0.18s; }
+@keyframes leg-swing {
+  from { transform: rotate(-26deg); }
+  to { transform: rotate(26deg); }
+}
+
+/* body bounce */
+.pet .pet-sprite { transform-box: fill-box; transform-origin: 50% 100%; }
+.pet.is-walk .pet-sprite, .pet.is-run .pet-sprite { animation: pet-bob var(--step) ease-in-out infinite alternate; }
+@keyframes pet-bob {
+  from { transform: translateY(0); }
+  to { transform: translateY(-3px); }
+}
+.pet.is-idle .pet-sprite, .pet.is-sit .pet-sprite { animation: pet-breathe 3.2s ease-in-out infinite; }
+@keyframes pet-breathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.025); }
+}
+
+/* playing: little hops */
+.pet.is-play .pet-sprite { animation: pet-hop 0.75s ease-in-out infinite; }
+@keyframes pet-hop {
+  0%, 100% { transform: translateY(0) scale(1.04, 0.94); }
+  45% { transform: translateY(-26px) scale(0.97, 1.05); }
+  55% { transform: translateY(-26px) scale(0.97, 1.05); }
+}
+
+/* sleeping: curled up and squashed down, legs tucked away */
+.pet.is-sleep .pet-sprite { transform: translateY(8px) scale(1.04, 0.8); animation: none; }
+.pet.is-sleep .pet-leg { opacity: 0; animation: none; }
+
+/* tails */
+.pet-dog .dog-tail {
+  transform-box: view-box;
+  transform-origin: 42px 62px;
+  animation: dog-wag 0.9s ease-in-out infinite alternate;
+}
+.pet-dog.is-run .dog-tail, .pet-dog.is-play .dog-tail { animation-duration: 0.28s; }
+.pet-dog.is-sleep .dog-tail { animation: none; }
+@keyframes dog-wag {
+  from { transform: rotate(-9deg); }
+  to { transform: rotate(13deg); }
+}
+.pet-cat .cat-tail {
+  transform-box: view-box;
+  transform-origin: 38px 72px;
+  animation: cat-sway 2.4s ease-in-out infinite alternate;
+}
+.pet-cat.is-run .cat-tail { animation-duration: 0.7s; }
+.pet-cat.is-sleep .cat-tail { animation: none; }
+@keyframes cat-sway {
+  from { transform: rotate(-7deg); }
+  to { transform: rotate(9deg); }
+}
+
+/* Allie: floppy ear and a tongue out when she runs or plays */
+.pet-dog .dog-ear {
+  transform-box: view-box;
+  transform-origin: 112px 38px;
+}
+.pet-dog.is-run .dog-ear, .pet-dog.is-play .dog-ear { animation: ear-flap 0.2s ease-in-out infinite alternate; }
+@keyframes ear-flap {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-9deg); }
+}
+.pet-dog.is-run .pet-tongue, .pet-dog.is-play .pet-tongue { opacity: 1; }
+
+/* speech bubble when she taps one (and the first hello) */
+.pet-bubble {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  margin: 0 0 6px -64px;
+  width: 128px;
+  padding: 6px 10px;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--navy);
+  font: 800 0.82rem var(--sans);
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(15, 42, 92, 0.22);
+  pointer-events: none;
+}
+.pet-bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  background: #fff;
+  transform: rotate(45deg);
+  border-radius: 0 0 3px 0;
+}
+
+/* z z z while napping */
+.pet-zzz {
+  position: absolute;
+  left: 50%;
+  bottom: 70%;
+  margin-left: -4px;
+  pointer-events: none;
+}
+.pet-zzz i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  font: italic 800 1.1rem var(--serif);
+  color: var(--blue);
+  opacity: 0;
+  animation: zzz 2.6s ease-out infinite;
+}
+.pet-zzz i:nth-child(2) { animation-delay: 0.85s; }
+.pet-zzz i:nth-child(3) { animation-delay: 1.7s; }
+@keyframes zzz {
+  0% { transform: translate(0, 0) scale(0.7); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translate(16px, -42px) scale(1.25); opacity: 0; }
+}
