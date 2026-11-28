@@ -137,10 +137,17 @@ const CONFIG = {
       ],
       from: "Aia",
     },
-    {
+        {
       label: "Alliah",
-      title: "Hi, my love,",
-      body: ["Write your second letter here.", "Another paragraph, if you'd like."],
+      title: "Happy birthday, nene!!💗",
+      body: [
+        "Just want to say na I’m really thankful that I got to know you and that I got to have you as part of my college journey! Thank you for always helping me and Aia, especially during those moments na alam mong pagod na pagod na kami from school to church. Hahahaha Instant send agad ng activities, with step-by-step instructions pa!!😭",
+        "Thank you rin for always supporting us, or should I say, uplifting us during those moments na sobrang down kami. Basta iba talaga kapag tayo-tayo yung magkaka-kwentuhan, alam mo na 'yan (lost sister HAHAHAHA). It's always comforting knowing na we have someone we can turn to, whether we need advice, encouragement, or just someone to laugh with.",
+        "Sorry rin for always being maldita HAHAHAHA (para mo tuloy akong kasama si Tita sa school kapag galit ako 😭). But you know naman na hindi kita kayang tiisin! I honestly don't even know how to repay you for everything you've done. You're not even that materialistic, and at the same time, parang lahat na rin naman nasa'yo na HAHAHAHA. Ano na lang ireregalo ko sa'yo?!",
+        "So sad na hindi tayo magkakasama as interns. Definitely mas masaya and less stressful (or at least mas bearable HAHAHA) kapag kasama ka!! But kidding aside, I really wish we could've shared the experience together.",
+        "I hope you know how much you are appreciated and how grateful I am to have you in my life. You deserve all the good things coming your way. Enjoy your day, nene!!\n\nP.S. Patikim na ng cookies mo, please. Hinihintay ko pa rin 'yan HAHAHAHA.\n\nLablab u sm!! 💗",
+      ],
+      from: "Alliah",
     },
     {
       label: "khat",
@@ -204,6 +211,7 @@ const CONFIG = {
     },
   ],
 };
+
 
 const EASE = [0.22, 1, 0.36, 1];
 const SPRING = { type: "spring", stiffness: 380, damping: 22 };
