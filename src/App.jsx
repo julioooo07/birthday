@@ -60,7 +60,7 @@ const CONFIG = {
     "Happy Happy Birthday My love!!! You’ve gone through so much with me, and without me, your whole life is such a beautiful thing to explore alam mo ba ‘yon?",
     "Knowing you for just how long made me realize already about what kind of person you are, and now that I’m courting you, I wanna know more and I want to build a genuine connection with you that exceeds the bounderies of our friendship.",
     "I just wanted to say that you’ve done a lot for me, more than you even remember. Every small supports, small details you do like remembering my favorites, my comfort foods, how I think, and especially how you handle me as a person and your special someone. Everything You do means so much more because you don’t even realize how big it is for me as someone who’d gone through a lot just to get to where i am at. And that’s the very thing I loved about you. Every loveable thing you do comes out of you very naturally like it’s your nature to do those things.",
-    "And that’s why I’m so excited celebrating your day as you reach another mileston of your life, but most importantly, reaching another year of you existing. If I could blow candles to wish you every good things in life, it’ll be so much that it won’t fit the cake, but in one candle, I wish you the best in life, every little thing you’ve ever hoped for, hoped to achieve, hoped to get. I know you have the ability to have all those but i wanted you to know that, i may or may not be your wish, but not only me, all your loved ones are wishing you those as well.",
+    "And that’s why I’m so excited celebrating your day as you reach another milestone of your life, but most importantly, reaching another year of you existing. If I could blow candles to wish you every good things in life, it’ll be so much that it won’t fit the cake, but in one candle, I wish you the best in life, every little thing you’ve ever hoped for, hoped to achieve, hoped to get. I know you have the ability to have all those but i wanted you to know that, i may or may not be your wish, but not only me, all your loved ones are wishing you those as well.",
     "I hope kahit may work tayo prolly the day you’re reading this, is maenjoy mo parin yung birthday mo. Konting tiis nalang ley gragrad na tayo. Apaka swerte ko kasi nakilala, nakasama, at minamahal kita.",
     "Once again, Happy Birthdayyy My Woman!! We, I will always be here for you, supporting you, and will love you, just as much how you love us. Love yah my love",
   ],
@@ -191,15 +191,15 @@ const CONFIG = {
       ],
       from: "Your khatkat, your forever supporter, and someone who will always be here for you. ❤️",
     },
-    {
+        {
       label: "kazy",
       title: "My happy girl,",
-      body: ["Write your fourth letter here.", "Another paragraph, if you'd like."],
-    },
-    {
-      label: "lexa",
-      title: "To my forever,",
-      body: ["Write your fifth letter here.", "Another paragraph, if you'd like."],
+      body: [
+        "Hi ate nene happy birthday! First of all, I wanna start off by saying how grateful I am for you. Thank you for supporting me in everything I do, but thank you for being honest when I do things that you think is not good for me. I hope you always stay close and happy lang like a kid, na sscared kasi ako tumatanda na kayo tas nagiging serious na ung life 😔 Honestly, looking back sa memories natin, same parin naman ugali mo 😂 Pero natatakot ako na baka magka-sarili ka nang family and anak, ma-iiwan na ko ☹️ Hahaah joke lang, pero ate I hope you do well in life and matupad sana lahat ng pangarap mo, also sana magawa natin ung dream na tumira sa Paris sama-sama tayo, tas also ung bucket list natin, hala almost na un.",
+        "Lahat sana dun magawa natin. Actually ate, kinwento na lang kita dito kasi di ko alam kung pano ko ipuput into words ung nararamdaman ko. Pero actually sobra dami ko gusto sabihin sayo e, tas di ko din kasi alam kung pano ko sasabihin na sobrang love kita AGGAAHAH. Tas sorry medyo pangit ng letter ko, naiiyak kasi ako rn kasi naiisip ko ang tanda mo na nga.",
+        "Happy birthday ate, mwa mwa, i love love love u so muchhh (parang rap yan wala kasing \u201c,\u201d 😂)",
+      ],
+      from: "kazy",
     },
     {
       label: "matt",
